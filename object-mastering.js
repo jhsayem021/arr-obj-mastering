@@ -5,6 +5,7 @@ const students = {
 };
 // Accessing properties using dot notation and bracket notation
 console.log(students.Bob);
+
 // console.log(students.-Alice)  // SyntaxError: Unexpected token '.'
 console.log(students["-Alice"]); // Correct way to access the property with special character
 
@@ -21,7 +22,7 @@ const studentsDetails = {
         },
         mother: {name: 'Mrs. Doe',
                     age: 48,    
-                    occupation: 'Teacher'
+                    '-occupation': 'Teacher'
         }
     },
     subjects: ['Math', 'Science', 'History']
@@ -29,3 +30,6 @@ const studentsDetails = {
 
 console.log(studentsDetails.family.father.name); // Accessing nested object property
 console.log(studentsDetails.subjects[1]); // Accessing array element within the object
+console.log(studentsDetails.family?.mother['-occupation']); // Accessing property with special character using dot notation
+
+console.log(studentsDetails['family']['mother']['-occupation']); // Accessing property with special character using bracket notation
